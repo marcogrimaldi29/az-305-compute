@@ -25,7 +25,7 @@ mermaid: true
 
 ## Product Overview
 
-Azure Logic Apps is a **serverless, cloud-based workflow automation service** that lets you build automated workflows connecting applications, data, services, and systems — with minimal or no code. It uses a visual designer with **500+ pre-built connectors** covering Azure services, SaaS applications (Salesforce, Office 365, ServiceNow), on-premises systems, and custom HTTP endpoints.
+Azure Logic Apps is a **serverless, cloud-based workflow automation service** that lets you build automated workflows connecting applications, data, services, and systems — with minimal or no code. It uses a visual designer with **1,400+ pre-built connectors** covering Azure services, SaaS applications (Salesforce, Office 365, ServiceNow), on-premises systems, and custom HTTP endpoints.
 
 Logic Apps is Azure's answer for **business process automation, enterprise integration (EAI), B2B trading partner workflows, and light orchestration** — where teams prefer no-code/low-code over writing Functions code.
 
@@ -48,7 +48,7 @@ flowchart LR
         T --> A1 --> A2 --> A3
         A2 --> A4
     end
-    subgraph Conn["Connectors (500+)"]
+    subgraph Conn["Connectors (1,400+)"]
         AZURE["Azure Services\n(Storage, SQL, Event Hubs)"]
         SAAS["SaaS\n(Salesforce, SAP, ServiceNow)"]
         ONPREM["On-premises\n(SQL, File, SAP via gateway)"]
@@ -67,9 +67,9 @@ Logic Apps has two hosting models with significant differences — this is the *
 
 | Feature | Consumption | Standard |
 |---------|------------|----------|
-| **Hosting** | Multi-tenant, fully managed | Single-tenant, Azure App Service-based |
+| **Hosting** | Multi-tenant, fully managed | Single-tenant: **Workflow Service Plan** (WS1–WS3), **App Service Environment v3** (Isolated v2 plan), or **Hybrid** (your own Azure Arc-enabled Kubernetes) |
 | **Workflows per instance** | 1 workflow per Logic App | **Multiple workflows** in one Logic App |
-| **Pricing** | Per action execution | Per App Service Plan hour + execution |
+| **Pricing** | Per action execution | Reserved plan capacity (vCPU + memory); built-in operations included; managed connector calls billed per call |
 | **VNet Integration** | ❌ | ✅ |
 | **Private Endpoints** | ❌ | ✅ |
 | **On-premises connector** | Via **Data Gateway** (agent-based) | Via VNet Integration (direct) |
@@ -83,6 +83,8 @@ Logic Apps has two hosting models with significant differences — this is the *
 > ⚠️ **Exam Caveat — ISE is Retired:** The **Integration Service Environment (ISE)** was retired in August 2024. All ISE capabilities (VNet injection, dedicated resources, private endpoints) are now delivered by **Logic Apps Standard**. If an exam question references ISE for VNet connectivity, the modern answer is **Logic Apps Standard**.
 
 > ⚠️ **Exam Caveat — VNet Connectivity:** If the scenario requires Logic Apps to connect to **private resources** (SQL MI, on-premises systems without a public endpoint, internal APIs), the answer is **Logic Apps Standard** — not Consumption. Consumption can only reach public endpoints or use the on-premises Data Gateway.
+
+> ⚠️ **Exam Caveat — Hybrid Deployment:** If workflows must **run on-premises** (local processing, data residency, low latency to local systems), the answer is **Logic Apps Standard with hybrid deployment**. It runs the Logic Apps runtime on your own Azure Arc-enabled Kubernetes cluster through the Container Apps extension, with a local SQL database and SMB share. It still needs outbound connectivity to Azure for management and for managed connectors, and it doesn't support deployment slots.
 
 ---
 
@@ -129,11 +131,12 @@ Logic Apps is Azure's primary platform for **B2B trading partner integration** a
 >
 > | Tier | Use Case | Price |
 > |------|----------|-------|
-> | **Free** | Dev/test; limited throughput | Free |
-> | **Basic** | Receive-only trading partners, simple transformations | Low |
-> | **Standard** | Full B2B: EDI, XSLT maps, complex schemas | Standard |
+> | **Free** | Dev/test only; limited throughput, **no SLA** | Free |
+> | **Basic** | Message handling, or a small business partner trading with a larger one | Low |
+> | **Standard** | Full B2B: many partners, agreements, EDI, XSLT maps, complex schemas | Standard |
+> | **Premium** (preview) | Unlimited artefacts, bring-your-own storage and keys, **private endpoint**; built-in B2B operations only | Standard integration account rate |
 >
-> Integration Account must be **linked** to a Logic App (Consumption or Standard) to use B2B connectors.
+> Integration Account must be **linked** to a Logic App (Consumption or Standard) to use B2B connectors. A Premium integration account's private endpoint is reachable only from **Standard** logic apps, because Consumption has no VNet integration.
 
 ---
 
@@ -180,7 +183,7 @@ Logic Apps is Azure's primary platform for **B2B trading partner integration** a
 | **Target user** | Developer / IT Pro | Developer | Business user |
 | **Coding required** | No (visual) | Yes (code) | No (visual) |
 | **Custom logic complexity** | Medium | High | Low |
-| **Connectors** | 500+ managed | Custom + bindings | 500+ (same as LA) |
+| **Connectors** | 1,400+ managed | Custom + bindings | Shares the same connector ecosystem |
 | **B2B / EDI support** | ✅ | ❌ | ❌ |
 | **Long-running workflows** | ✅ (days/weeks) | ✅ (Durable) | ✅ |
 | **VNet integration** | ✅ (Standard) | ✅ (Flex Consumption / Premium) | ❌ |
@@ -199,6 +202,7 @@ Logic Apps is Azure's primary platform for **B2B trading partner integration** a
 | EDI X12 B2B trading partner integration | **Logic Apps** + **Integration Account (Standard)** |
 | Try/catch error handling in a Logic App | **Scope** + **Run After** = Failed |
 | VNet-isolated Logic App replacing ISE | **Logic Apps Standard** |
+| Workflows must run on-premises on customer-managed infrastructure | **Logic Apps Standard — hybrid deployment** (Azure Arc-enabled Kubernetes) |
 | Low-latency, in-memory, short workflow, no history needed | **Logic Apps Standard — Stateless workflow** |
 | Multiple workflows in one deployment unit | **Logic Apps Standard** |
 | Complex custom algorithm in a workflow step | **Logic Apps** calling an **Azure Function** |

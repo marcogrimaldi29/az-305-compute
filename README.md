@@ -60,7 +60,7 @@ az-305-compute/
 - ⚡ Understand **App Service Plan tiers** — deployment slots, VNet integration, and custom domains are tier-gated
 - 🔐 Know which compute services support **VNet injection vs Private Endpoints vs neither**
 - 🧮 Know when **Azure Batch** is the answer — large-scale parallel and HPC jobs with the least management overhead; Azure CycleCloud when an existing HPC scheduler must be kept
-- 📊 Memorise **SLA values** — single VM with Premium SSD or Ultra Disk (99.9%), Availability Set (99.95%), Availability Zones (99.99%)
+- 📊 Memorise **SLA values** — single VM with Premium SSD (99.9%), Standard SSD (99.5%), Standard HDD (95%); Availability Set (99.95%); Availability Zones (99.99%); zone-redundant App Service (99.99%); AKS Standard/Premium tier with zones (99.95%)
 
 ---
 
@@ -72,7 +72,7 @@ This deep dive is hosted on **GitHub Pages** and published as a searchable websi
 
 The site includes full-text search, Mermaid diagram rendering, and mobile-friendly navigation.
 
-These notes are designed to be a structured, exam-focused summary of the most important concepts and services based on the official [Microsoft AZ-305 Study Guide](https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-305) and its criteria.
+These notes are designed to be a structured, exam-focused summary of the most important concepts and services based on the official [Microsoft AZ-305 Study Guide](https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-305) and its criteria, aligned with the **skills measured as of April 17, 2026**.
 
 Additional study notes maintained by me are also available for those pursuing Microsoft and Azure certifications at the following Landing Page:
 
@@ -117,6 +117,6 @@ If these notes helped you prepare for AZ-305, there are a couple of ways to show
 
 The **[Just the Docs](https://github.com/just-the-docs/just-the-docs)** theme is used for a clean, documentation-style layout. Licensed under [MIT](https://opensource.org/license/MIT).
 
-Created with the help of AI. Models used: **[Claude Sonnet 4.6](https://www.anthropic.com/news/claude-sonnet-4-6)** for the original notes, and **[Claude Opus 5.5](https://www.anthropic.com/claude-opus-5-5)** for the November 2026 update that added the Flex Consumption plan and Azure Batch. The content has been reviewed and edited by the author for accuracy and clarity, but may contain errors. Always verify against the latest [Microsoft documentation](https://learn.microsoft.com/en-us/azure/).
+Created with the help of AI. Models used: **[Claude Sonnet 4.6](https://www.anthropic.com/news/claude-sonnet-4-6)** for the original notes, and **[Claude Opus 5.5](https://www.anthropic.com/claude-opus-5-5)** for the November 2026 update that added the Flex Consumption plan and Azure Batch, and for the December 2026 audit against the April 17, 2026 study guide. The content has been reviewed and edited by the author for accuracy and clarity, but may contain errors. Always verify against the latest [Microsoft documentation](https://learn.microsoft.com/en-us/azure/).
 
 > *Not affiliated with or endorsed by Microsoft.*

@@ -54,10 +54,19 @@ The **environment** is the isolation and networking boundary — all apps in an 
 
 | Property | Detail |
 |----------|--------|
-| Network | All apps share one VNet integration (Consumption plan) or dedicated subnet (Dedicated plan) |
+| Network | All apps in the environment share its virtual network: a Microsoft-managed one, or a **dedicated subnet** in your own VNet (chosen at creation, can't be changed later) |
 | Logging | Shared Log Analytics workspace |
 | Isolation | Apps in different environments cannot communicate directly |
-| Deployment | One environment per region |
+| Deployment | Each environment lives in a single region |
+
+### Environment Types
+
+| Environment type | Status | Compute | Networking |
+|------------------|--------|---------|------------|
+| **Workload profiles (v2)** | **Default** — use for all new environments | Consumption profile (serverless) **plus** optional Dedicated, Consumption-GPU, and Flexible (preview) profiles | UDRs, NAT Gateway egress, private endpoints; subnet `/27` minimum |
+| **Consumption-only (v1)** | Legacy | Consumption only | No UDRs, no NAT Gateway, no private endpoints; subnet `/23` minimum |
+
+> ⚠️ **Exam Caveat — "Consumption" is a profile, not an environment:** A workload profiles environment always includes a serverless **Consumption** profile, and you can add **Dedicated** profiles beside it. Advanced networking (UDR, NAT Gateway, private endpoints) depends on the **environment type**, not on whether the app runs on a Consumption or Dedicated profile.
 
 ### Revisions
 
@@ -159,24 +168,28 @@ Container Apps provides a **fully managed TLS certificate** for all external end
 
 ## Networking
 
-| Feature | Consumption Plan | Dedicated Plan |
+| Feature | Workload profiles environment (Consumption or Dedicated profiles) | Consumption-only environment (legacy) |
 |---------|-----------------|---------------|
-| **VNet integration** | ✅ (shared, no dedicated subnet) | ✅ (dedicated subnet) |
-| **Private ingress** | ✅ (internal ingress) | ✅ |
-| **Custom VNet** | ✅ (at environment creation) | ✅ |
-| **Private Endpoints** | ❌ | ✅ |
-| **User-defined routes (UDR)** | ❌ | ✅ |
+| **Custom VNet** (dedicated subnet, set at creation) | ✅ `/27` minimum | ✅ `/23` minimum |
+| **Private ingress** (internal environment) | ✅ | ✅ |
+| **Private Endpoints** | ✅ | ❌ |
+| **User-defined routes (UDR)** | ✅ | ❌ |
+| **NAT Gateway egress** | ✅ | ❌ |
 
-> ⚠️ **Exam Caveat — Consumption vs Dedicated Plan for Networking:** If the scenario requires **UDR-based egress control** (e.g., all outbound traffic through an NVA or Azure Firewall), the Container Apps environment must use the **Dedicated plan**. Consumption plan does not support UDR.
+> ⚠️ **Exam Caveat — Networking Needs a Workload Profiles Environment:** If the scenario requires **UDR-based egress control** (e.g., all outbound traffic through an NVA or Azure Firewall), **private endpoints**, or **NAT Gateway**, the Container Apps environment must be a **workload profiles** environment with a custom VNet. Apps can still run on the serverless Consumption profile there. Only the legacy **Consumption-only** environment lacks these features.
 
 ---
 
 ## Plans & Pricing
 
-| Plan | Billing | Use Case |
-|------|---------|----------|
-| **Consumption** | Per vCPU-second + GB-second (scale to zero = zero cost) | Bursty, event-driven, cost-sensitive |
-| **Dedicated** | Per dedicated instance (always-on) | Predictable workloads, UDR, private endpoints |
+| Workload profile | Billing | Size | Use Case |
+|------|---------|------|----------|
+| **Consumption** | Per vCPU-second + GB-second (scale to zero = zero cost) | 0.25–4 vCPU, 0.5–8 GiB per replica | Bursty, event-driven, cost-sensitive |
+| **Consumption GPU** (serverless GPUs) | Per second, scales to zero | NVIDIA T4 or A100 | AI inference and other GPU work without managing GPU VMs |
+| **Dedicated** (General purpose D, Memory optimised E, GPU) | Per profile instance (node) | 4–96 vCPU per node | Steady load, compute isolation, larger replicas |
+| **Flexible** (preview) | Consumption-style billing + dedicated management fee | Up to 4 vCPU, 16 GiB per replica; no scale to zero | Single-tenant compute with consumption-style simplicity |
+
+> ⚠️ **Exam Caveat — GPUs on Container Apps:** Container Apps offers **serverless GPUs** (NVIDIA T4 and A100) that scale to zero and bill per second. If a scenario asks for GPU-backed containers with **no infrastructure to manage** and **pay only when in use**, the answer is **Container Apps serverless GPUs** — not ACI, whose GPU support was retired.
 
 ---
 
@@ -201,7 +214,9 @@ Container Apps provides a **fully managed TLS certificate** for all external end
 | Blue/green or canary release on a containerised API | **Container Apps revision traffic splitting** |
 | Microservices needing pub/sub without infrastructure code | **Container Apps + Dapr pub/sub** |
 | Scheduled nightly container batch job, serverless | **Container Apps Job** (scheduled trigger) |
-| All egress through Azure Firewall from containers | **Container Apps Dedicated plan** (supports UDR) |
+| All egress through Azure Firewall from containers | **Container Apps workload profiles environment** + UDR (Consumption or Dedicated profile) |
+| Private-only access to a container app from a VNet | **Private endpoint** on a workload profiles environment |
+| Serverless GPU inference that scales to zero | **Container Apps serverless GPUs** |
 | Need full Kubernetes control (custom CRDs, controllers) | **AKS** (not Container Apps) |
 | Containerised worker consuming Event Hub events | **Container Apps + KEDA Event Hub scaler** |
 | Cheapest option for a container that runs 10 min/day | **Container Apps Consumption** (or ACI) |
