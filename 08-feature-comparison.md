@@ -48,6 +48,24 @@ More control ← &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nb
 
 ---
 
+## Specifying Components from Workload Requirements
+{: #specify-components }
+
+The study guide's first compute skill is **"Specify components of a compute solution based on workload requirements"**. After you pick a service, the exam expects you to size and configure it. Map each requirement to the component it decides:
+
+| Workload requirement | Component to specify | Covered in |
+|----------------------|---------------------|-----------|
+| CPU, memory, or GPU profile | VM family and size; App Service plan tier; AKS node pool VM size; Container Apps workload profile | [01](/az-305-compute/01-virtual-machines/), [02](/az-305-compute/02-app-service/), [03](/az-305-compute/03-aks/), [05](/az-305-compute/05-container-apps/) |
+| Storage latency and IOPS | Managed disk type (Premium SSD, Premium SSD v2, Ultra Disk) | [01](/az-305-compute/01-virtual-machines/) |
+| Availability target (SLA) | Availability Zones, zone-redundant plan, AKS pricing tier | [SLA Summary](#sla-summary) |
+| Scaling pattern | VMSS autoscale or predictive autoscale; App Service autoscale or automatic scaling; KEDA rules; Functions hosting plan | [01](/az-305-compute/01-virtual-machines/), [02](/az-305-compute/02-app-service/), [05](/az-305-compute/05-container-apps/), [06](/az-305-compute/06-azure-functions/) |
+| Network isolation | VNet integration, private endpoint, ASEv3, Container Apps workload profiles environment | [Private Networking](#private-networking--which-tier-is-required) |
+| Run duration and start latency | Functions plan timeout, always-ready instances, min replicas | [06](/az-305-compute/06-azure-functions/) |
+| Cost model | Reservations, savings plan, Spot, scale to zero | [Cost Optimisation](#cost-optimisation-patterns) |
+| Licensing and compliance | Azure Hybrid Benefit, Dedicated Host, confidential compute | [01](/az-305-compute/01-virtual-machines/) |
+
+---
+
 ## Master Compute Comparison Table
 
 | Feature | VMs / VMSS | App Service | AKS | ACI | Container Apps | Functions | Logic Apps |
@@ -56,12 +74,12 @@ More control ← &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nb
 | **OS access** | ✅ Full | ❌ | Node only | ❌ | ❌ | ❌ | ❌ |
 | **Scale to zero** | ❌ | ❌ | ❌ | ✅ (ACI is ephemeral) | ✅ | ✅ (Flex Consumption, Consumption) | ✅ (Consumption) |
 | **Auto-scale** | ✅ VMSS | ✅ (Standard+) | ✅ HPA + Cluster | ❌ | ✅ KEDA | ✅ | ✅ |
-| **VNet integration** | ✅ Native | ✅ (Basic+) | ✅ Native | ✅ (subnet delegation) | ✅ (Dedicated plan) | ✅ (Flex Consumption, Premium, Dedicated) | ✅ (Standard) |
-| **Private Endpoint** | ✅ | ✅ (Basic+) | ✅ (private cluster) | ❌ | ✅ (Dedicated) | ✅ (Flex Consumption, Premium, Dedicated) | ✅ (Standard) |
+| **VNet integration** | ✅ Native | ✅ (Basic+) | ✅ Native | ✅ (subnet delegation) | ✅ (custom VNet) | ✅ (Flex Consumption, Premium, Dedicated) | ✅ (Standard) |
+| **Private Endpoint** | ✅ | ✅ (Basic+) | ✅ (private cluster) | ❌ | ✅ (workload profiles env) | ✅ (Flex Consumption, Premium, Dedicated) | ✅ (Standard) |
 | **Deployment slots** | ❌ | ✅ (Standard+) | ❌ | ❌ | ✅ (revision split) | ✅ (Consumption: 1 staging; ❌ Flex Consumption) | ❌ |
 | **Max execution time** | Unlimited | Unlimited | Unlimited | Unlimited | Unlimited | 10 min (Consumption) / Unlimited (Flex Consumption, Premium, Dedicated) | Unlimited |
 | **Containers** | ✅ (run on VM) | ✅ (custom container) | ✅ Native | ✅ Native | ✅ Native | ✅ (custom handler) | ❌ |
-| **SLA** | 99.9–99.99% | 99.95–99.99% | 99.95–99.99% | 99.9% | 99.95% | 99.95% | 99.9–99.95% |
+| **SLA** | 95–99.99% | 99.95–99.99% | 99.9–99.95% (Standard/Premium tier) | 99.9% | 99.95% | 99.95% | 99.9–99.95% |
 | **Cold start** | ❌ (always-on) | ❌ (always-on) | ❌ | Brief (seconds) | Brief (if min=0) | Yes (Consumption) / Reduced (Flex Consumption) | Yes (Consumption) |
 | **Managed Identity** | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ |
 | **Relative cost** | Medium–High | Low–Medium | Medium | Lowest (per-sec) | Very Low | Lowest (per-exec) | Low (per-action) |
@@ -80,10 +98,10 @@ Use this table when the scenario involves **containers**:
 | Event-driven auto-scale (queues, Event Hubs) | ❌ | ✅ (KEDA built-in) | ✅ (KEDA add-on) |
 | Dapr microservice patterns | ❌ | ✅ (built-in) | ✅ (manual install) |
 | Custom Kubernetes controllers / CRDs | ❌ | ❌ | ✅ |
-| GPU workloads | Limited | ❌ | ✅ |
+| GPU workloads | ❌ (retired July 2025) | ✅ (serverless GPUs, scale to zero) | ✅ (GPU node pools) |
 | Stateful sets / PersistentVolumes | ❌ | ❌ | ✅ |
-| Max vCPU per workload | 4 vCPU | 4 vCPU (Consumption) | Node size × replicas |
-| UDR / Azure Firewall egress | ❌ | ✅ (Dedicated plan) | ✅ |
+| Max vCPU per workload | 31 vCPU per container group | 4 vCPU per replica (Consumption); up to 96 per node (Dedicated) | Node size × replicas |
+| UDR / Azure Firewall egress | ❌ (NAT gateway is the only supported outbound path in a VNet) | ✅ (workload profiles env) | ✅ |
 | B/G deploy / canary | ❌ | ✅ (revision traffic split) | ✅ (via ingress) |
 | Burst from AKS cluster | ✅ (Virtual Nodes) | ❌ | ✅ |
 | Kubernetes expertise required | ❌ | ❌ | ✅ |
@@ -98,11 +116,11 @@ Use this table when the scenario involves **containers**:
 | **Unit of work** | Code function | Visual workflow action | Container replica |
 | **Best for** | Event-driven code, APIs | Connector-heavy integration, B2B | Containerised microservices |
 | **Code required** | ✅ | ❌ (low-code) | ✅ (Dockerfile) |
-| **Pre-built integrations** | Bindings (limited) | 500+ managed connectors | ❌ (you build) |
+| **Pre-built integrations** | Bindings (limited) | 1,400+ managed connectors | ❌ (you build) |
 | **B2B / EDI support** | ❌ | ✅ | ❌ |
 | **Long-running (days)** | ✅ Durable Functions | ✅ | ✅ |
 | **Scale to zero** | ✅ Flex Consumption / Consumption | ✅ Consumption | ✅ |
-| **VNet (private resources)** | ✅ Flex Consumption / Premium | ✅ Standard | ✅ Dedicated |
+| **VNet (private resources)** | ✅ Flex Consumption / Premium | ✅ Standard | ✅ (custom VNet) |
 | **Max execution timeout** | 10 min (Consumption) / Unlimited (Flex Consumption, Premium, Dedicated) | Unlimited | Unlimited |
 | **Custom container runtime** | Limited | ❌ | ✅ |
 | **Language** | C#, Python, JS, Java, PowerShell | Visual (JSON DSL) | Any (container) |
@@ -165,10 +183,11 @@ The AZ-305 study guide lists **"Recommend a compute solution for batch processin
 | **On-premises (no gateway)** | ❌ | ✅ (via VNet) |
 | **Workflows per instance** | 1 | Multiple |
 | **Stateless workflows** | ❌ | ✅ |
-| **Deployment slots** | ❌ | ✅ |
+| **Deployment slots** | ❌ | ✅ (not with hybrid deployment) |
 | **SLA** | 99.9% | 99.95% |
 | **ISE replacement** | ❌ | ✅ |
-| **Billing** | Per action | Per App Service Plan |
+| **Run on-premises** | ❌ | ✅ (hybrid deployment on Azure Arc-enabled Kubernetes) |
+| **Billing** | Per action | Per Workflow Service Plan (or Isolated v2 plan on ASEv3) |
 | **Best for** | Simple, public integrations | Private, enterprise workflows |
 
 ---
@@ -177,20 +196,21 @@ The AZ-305 study guide lists **"Recommend a compute solution for batch processin
 
 | Service / Configuration | SLA |
 |------------------------|-----|
+| Single VM (Standard HDD / Standard SSD) | **95% / 99.5%** |
 | Single VM (Premium SSD) | **99.9%** |
-| VMs in Availability Set | **99.95%** |
+| VMs in Availability Set or VMSS Flexible across fault domains | **99.95%** |
 | VMs across Availability Zones | **99.99%** |
-| App Service (Basic through Premium) | **99.95%** |
-| App Service Environment (Isolated) | **99.99%** |
-| AKS Standard tier | **99.95%** |
-| AKS Standard + Availability Zones | **99.99%** |
+| App Service (Basic through Isolated, not zone-redundant) | **99.95%** |
+| App Service zone-redundant (Premium v2–v4, Isolated v2) | **99.99%** |
+| AKS Standard or Premium tier | **99.9%** |
+| AKS Standard or Premium tier + Availability Zones | **99.95%** |
 | Azure Container Instances | **99.9%** |
 | Azure Container Apps | **99.95%** |
 | Azure Functions (all plans) | **99.95%** |
 | Logic Apps Consumption | **99.9%** |
 | Logic Apps Standard | **99.95%** |
 
-> ⚠️ **Exam Caveat:** The **highest SLAs (99.99%)** in compute require either **Availability Zones** (VMs, AKS) or **App Service Environment** (App Service). All serverless services top out at **99.95%**.
+> ⚠️ **Exam Caveat:** The **highest SLAs (99.99%)** in compute come from **Availability Zones**: VMs spread across zones, or a **zone-redundant App Service plan** (Premium v2–v4 or Isolated v2). An ASE without zone redundancy is 99.95%. AKS tops out at **99.95%** (Standard/Premium tier with zones), and the serverless services at **99.95%**.
 
 ---
 
@@ -200,9 +220,9 @@ The AZ-305 study guide lists **"Recommend a compute solution for batch processin
 |---------|----------------|------------------------|--------------|
 | VMs | Native (in VNet) | Native | All tiers |
 | App Service | Private Endpoint | VNet Integration | Basic+ |
-| AKS | Private cluster | Native (CNI) | All tiers |
-| ACI | Subnet delegation | Subnet delegation | All tiers |
-| Container Apps | Private Endpoint | VNet Integration | Dedicated plan |
+| AKS | Private cluster | Native (nodes in your VNet) | All tiers |
+| ACI | Subnet delegation | Subnet delegation (outbound via NAT gateway) | All tiers |
+| Container Apps | Private Endpoint | Custom VNet (dedicated subnet) | Workload profiles environment (Consumption or Dedicated profile) |
 | Functions | Private Endpoint | VNet Integration | Flex Consumption, Premium, or Dedicated |
 | Logic Apps | Private Endpoint | VNet Integration | Standard only |
 
@@ -212,7 +232,8 @@ The AZ-305 study guide lists **"Recommend a compute solution for batch processin
 
 | Pattern | Best Applied To |
 |---------|----------------|
-| **Reserved Instances (1yr/3yr)** | VMs, AKS nodes, App Service Plans |
+| **Reserved Instances (1yr/3yr, up to 72%)** | Steady VMs, AKS nodes, App Service Plans of a known size and region |
+| **Savings plan for compute (1yr/3yr, up to 65%)** | Changing compute mix across VMs, App Service, Functions Premium, ACI, Container Apps, Dedicated Host |
 | **Spot VMs** | VMSS batch workers, AKS spot node pools, Azure Batch pools (Spot nodes) |
 | **Azure Hybrid Benefit** | VMs, AKS (Windows nodes), SQL on VM |
 | **Scale to zero** | Functions (Flex Consumption / Consumption), Container Apps (Consumption), Logic Apps (Consumption) |

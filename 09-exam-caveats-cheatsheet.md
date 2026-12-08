@@ -27,9 +27,9 @@ mermaid: true
 
 ### Trap 1 — Single VM SLA requires Premium SSD
 > ❌ "A single VM always gets 99.9% SLA"
-> ✅ The 99.9% SLA for a single VM only applies when **all disks are Premium SSD or Ultra Disk**
+> ✅ The 99.9% SLA for a single VM only applies with a **Premium SSD OS disk** and **Premium SSD, Premium SSD v2, or Ultra** data disks
 
-Standard HDD/SSD on a single VM = **no SLA**. This is a very frequent distractor.
+With Standard SSD disks a single VM gets **99.5%**, and with Standard HDD only **95%**. This is a very frequent distractor.
 
 ---
 
@@ -105,27 +105,27 @@ For full Kubernetes API access (CRDs, custom operators, StatefulSets with PVCs),
 
 ---
 
-### Trap 11 — Container Apps UDR requires Dedicated plan
-> ❌ "Use Container Apps Consumption plan to route all egress through Azure Firewall"
-> ✅ User-Defined Routes (UDR) for egress control are only supported on the **Container Apps Dedicated plan**
+### Trap 11 — Container Apps UDR requires a workload profiles environment
+> ❌ "Container Apps needs the Dedicated plan to route all egress through Azure Firewall"
+> ✅ User-Defined Routes (UDR), NAT Gateway egress, and private endpoints are supported in a **workload profiles environment** — for apps on the serverless **Consumption** profile as well as on Dedicated profiles
 
-Consumption plan environments do not support UDR — egress goes directly to the internet or via the integrated VNet without forced tunnelling.
-
----
-
-### Trap 12 — ACI has a 4 vCPU / 16 GB limit
-> ❌ "Use ACI to run a container requiring 8 vCPUs"
-> ✅ ACI is capped at **4 vCPU and 16 GB RAM per container group**
-
-For compute-intensive containers exceeding these limits, use **AKS** or **VMSS**.
+Only the legacy **Consumption-only** environment lacks UDR. Workload profiles is the default environment type for new environments.
 
 ---
 
-### Trap 13 — AKS Kubenet pods are NOT directly routable from on-premises
-> ❌ "Use AKS with Kubenet so on-premises systems can call pods directly"
-> ✅ Kubenet uses NAT — pods do **not** get real VNet IPs. On-premises cannot route to pod IPs without going through a node IP
+### Trap 12 — ACI has no GPUs and no autoscaling
+> ❌ "Use ACI to run a GPU inference container that scales with demand"
+> ✅ ACI GPU containers were **retired on 14 July 2025**, and ACI never autoscales
 
-For pod-level accessibility from on-premises or peered VNets, use **Azure CNI**.
+For serverless GPU containers that scale to zero, use **Container Apps serverless GPUs**; for full control, an **AKS GPU node pool**. Note that the old 4 vCPU / 16 GB ceiling is gone: an ACI container group can now reach **31 vCPU and 240 GB**.
+
+---
+
+### Trap 13 — Only flat Azure CNI makes pods directly routable from on-premises
+> ❌ "Use AKS with kubenet or Azure CNI Overlay so on-premises systems can call pods directly"
+> ✅ Kubenet and CNI Overlay put pods on a private address space — on-premises can't route to pod IPs, and only **pod-initiated** connections work
+
+For pod-level accessibility from on-premises or peered VNets, use **Azure CNI Pod Subnet**. Kubenet **retires on 31 March 2028**; migrate existing clusters to Azure CNI Overlay.
 
 ---
 
@@ -161,14 +161,31 @@ If the scenario requires keeping an **existing HPC scheduler** (for example Slur
 
 ---
 
+### Trap 18 — AKS never reaches 99.99%
+> ❌ "Enable Availability Zones on an AKS Standard tier cluster to get a 99.99% SLA"
+> ✅ The AKS uptime SLA is **99.95% with Availability Zones** and **99.9% without**, on the **Standard or Premium** tier. The Free tier has no SLA
+
+The Premium tier adds long-term support (LTS), not a higher uptime SLA.
+
+---
+
+### Trap 19 — App Service 99.99% comes from zone redundancy, not from the ASE
+> ❌ "Deploy an App Service Environment to get a 99.99% SLA"
+> ✅ App Service reaches **99.99%** only when the plan is **zone-redundant** — Premium v2–v4 or Isolated v2, with at least **2 instances**
+
+A non-zonal plan is 99.95%, inside an ASE or not. Choose ASEv3 for **network isolation and single tenancy**, not for the SLA.
+
+---
+
 ## 📋 Must-Memorise Numbers
 
 ### VM SLAs
 
 | Configuration | SLA |
 |--------------|-----|
-| Single VM (Standard SSD or lower) | **No SLA** |
-| Single VM (Premium SSD / Ultra) | **99.9%** |
+| Single VM (Standard HDD) | **95%** |
+| Single VM (Standard SSD) | **99.5%** |
+| Single VM (Premium SSD OS disk; Premium SSD / v2 / Ultra data disks) | **99.9%** |
 | Availability Set (2+ VMs) | **99.95%** |
 | Availability Zones (2+ VMs) | **99.99%** |
 
@@ -180,9 +197,10 @@ If the scenario requires keeping an **existing HPC scheduler** (for example Slur
 | Auto-scale | **Standard** |
 | Deployment slots | **Standard** (5 slots) |
 | VNet Integration | **Basic** |
-| Zone redundancy | **Premium v2/v3** |
+| Automatic scaling (HTTP-based, no rules) | **Premium v2** |
+| Zone redundancy (min 2 instances) | **Premium v2** (v2–v4) or **Isolated v2** |
 | Private Endpoint | **Basic** |
-| 99.99% SLA | **Isolated (ASEv3)** |
+| 99.99% SLA | **Zone-redundant** Premium v2–v4 or Isolated v2 plan |
 
 ### Functions Hosting Plan Limits
 
@@ -203,8 +221,8 @@ HTTP-triggered functions must respond within **230 seconds** on every plan, what
 
 | Service | Max vCPU | Max RAM |
 |---------|---------|---------|
-| ACI | **4 vCPU** | **16 GB** |
-| Container Apps (Consumption) | **4 vCPU** | **8 GB** per replica |
+| ACI (standard container group) | **31 vCPU** | **240 GB** |
+| Container Apps (Consumption profile) | **4 vCPU** | **8 GiB** per replica |
 | AKS | Node size × replicas | Node size × replicas |
 
 ### SLA Summary
@@ -212,10 +230,10 @@ HTTP-triggered functions must respond within **230 seconds** on every plan, what
 | Service | SLA Range |
 |---------|-----------|
 | Single VM (Premium SSD) | 99.9% |
-| App Service (Basic–Premium) | 99.95% |
-| App Service Environment | **99.99%** |
-| AKS (Standard, no AZ) | 99.95% |
-| AKS (Standard + AZ) | **99.99%** |
+| App Service (Basic–Isolated, non-zonal) | 99.95% |
+| App Service zone-redundant (Premium v2–v4, Isolated v2) | **99.99%** |
+| AKS (Standard/Premium, no AZ) | 99.9% |
+| AKS (Standard/Premium + AZ) | **99.95%** |
 | ACI | 99.9% |
 | Container Apps | 99.95% |
 | Azure Functions (all plans) | 99.95% |
@@ -266,11 +284,11 @@ flowchart TD
 |---------|-------------------|
 | **VMs / VMSS** | IaaS — full OS control, lift-and-shift, scale sets for elastic VM fleets |
 | **App Service** | PaaS web hosting — managed runtime, deployment slots, VNet Integration on Basic+ |
-| **AKS** | Managed Kubernetes — full K8s API, custom CRDs, free control plane with Standard tier SLA |
-| **ACI** | Serverless containers — instant, ephemeral, 4 vCPU max, per-second billing |
-| **Container Apps** | Serverless container platform — KEDA scaling, Dapr, revisions, scale to zero |
+| **AKS** | Managed Kubernetes — full K8s API, custom CRDs; Free tier has no SLA, Standard/Premium up to 99.95%; AKS Automatic for least ops |
+| **ACI** | Serverless containers — instant, ephemeral, no autoscale or GPU, up to 31 vCPU, per-second billing |
+| **Container Apps** | Serverless container platform — KEDA scaling, Dapr, revisions, scale to zero, serverless GPUs |
 | **Functions** | Serverless code — trigger-based; Flex Consumption = scale to zero + VNet; legacy Consumption = scale to zero + 10-min limit, no VNet; Premium = pre-warmed, no cold start |
-| **Logic Apps** | Serverless workflow — 500+ connectors, B2B/EDI; Standard = VNet + multiple workflows |
+| **Logic Apps** | Serverless workflow — 1,400+ connectors, B2B/EDI; Standard = VNet + multiple workflows |
 | **Azure Batch** | Managed job scheduler on VM pools — large-scale parallel and HPC jobs; pay only for the VMs used |
 
 ---
@@ -280,12 +298,14 @@ flowchart TD
 | If the exam says… | The answer is… |
 |------------------|---------------|
 | Highest VM SLA | VMs across **Availability Zones** (99.99%) |
-| Single VM + 99.9% SLA | **Premium SSD** on all disks |
-| 99.99% SLA for App Service | **App Service Environment v3** (Isolated tier) |
+| Single VM + 99.9% SLA | **Premium SSD** OS disk; Premium SSD / v2 / Ultra data disks |
+| 99.99% SLA for App Service | **Zone-redundant** plan (Premium v2–v4 or Isolated v2, 2+ instances) |
 | Auto-scale on App Service | **Standard plan or above** |
 | App calls private VNet resource | App Service **VNet Integration** (Basic+) or Functions **Flex Consumption / Premium** |
 | App is NOT publicly accessible | App Service / Functions **Private Endpoint** |
 | Full Kubernetes API access | **AKS** |
+| Kubernetes API with the least operational overhead | **AKS Automatic** |
+| AKS pods reachable directly from on-premises | **Azure CNI Pod Subnet** |
 | Containers, scale to zero, KEDA | **Azure Container Apps** |
 | Containers, no orchestration, short-lived | **ACI** |
 | Functions + VNet Integration | **Flex Consumption** (serverless) or **Premium** — not legacy Consumption |
@@ -293,12 +313,13 @@ flowchart TD
 | Serverless Functions, scale to zero, private VNet access | **Flex Consumption** |
 | Functions + execution > 10 min | **Durable Functions** or **Flex Consumption / Premium / Dedicated** plan |
 | Stateful long-running workflow in code | **Durable Functions** |
-| No-code workflow with 500+ connectors | **Logic Apps** |
+| No-code workflow with 1,400+ connectors | **Logic Apps** |
 | Logic Apps + VNet / private connectivity | **Logic Apps Standard** (not Consumption) |
 | ISE replacement | **Logic Apps Standard** |
 | B2B EDI (X12, AS2, EDIFACT) | **Logic Apps** + **Integration Account** |
 | Canary / blue-green on serverless containers | **Container Apps revision traffic split** |
-| All egress from containers through a firewall | **Container Apps Dedicated plan** (UDR support) |
+| All egress from containers through a firewall | **Container Apps workload profiles environment** + UDR |
+| Serverless GPU containers, scale to zero | **Container Apps serverless GPUs** |
 | Batch job on cheapest serverless container | **ACI** (or Container Apps Consumption) |
 | Spot VMs for batch workers | **VMSS Spot** / **AKS Spot node pool**, or **Spot nodes** in an Azure Batch pool |
 | Large-scale parallel / HPC batch jobs, managed scheduling | **Azure Batch** |
@@ -311,7 +332,7 @@ flowchart TD
 
 Before sitting the exam, verify you can answer these without hesitation:
 
-- [ ] What disk type does a single VM need for a 99.9% SLA?
+- [ ] What disk type does a single VM need for a 99.9% SLA, and what do Standard SSD and Standard HDD give?
 - [ ] What SLA does an Availability Set provide, and how does it differ from Availability Zones?
 - [ ] What App Service Plan tier is needed for auto-scale?
 - [ ] What is the difference between VNet Integration and Private Endpoint on App Service?
@@ -326,7 +347,9 @@ Before sitting the exam, verify you can answer these without hesitation:
 - [ ] What are Container Apps Revisions used for?
 - [ ] What is KEDA and what triggers does Container Apps support?
 - [ ] What is the maximum vCPU limit for an ACI container group?
-- [ ] What AKS networking mode gives pods real VNet IP addresses?
+- [ ] What AKS networking mode gives pods real VNet IP addresses, and which one conserves IPs?
+- [ ] What is the highest AKS SLA, and which pricing tier does it need?
+- [ ] What gives App Service a 99.99% SLA?
 - [ ] When is Azure Batch the right answer, and when is Azure CycleCloud?
 
 ---

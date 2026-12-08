@@ -36,7 +36,7 @@ flowchart LR
         APP1["Web App"]
         APP2["API App"]
         APP3["Function App\n(Dedicated plan)"]
-        APP4["Logic App\n(Standard plan)"]
+        APP4["Logic App Standard\n(Isolated v2 plan on ASEv3)"]
     end
     subgraph Net["Networking"]
         VNI["VNet Integration\n(outbound, Basic+)"]
@@ -59,17 +59,17 @@ The **App Service Plan** defines the region, number of VM instances, and pricing
 | **Free (F1)** | Shared | 60 min/day CPU, no custom domain, no SLA | None |
 | **Shared (D1)** | Shared | Custom domain, 240 min/day CPU | None |
 | **Basic (B1–B3)** | Dedicated | Custom domain, manual scale (up to 3 instances), no auto-scale, VNet Integration, private endpoints | **99.95%** |
-| **Standard (S1–S3)** | Dedicated | Auto-scale, **5 deployment slots**, custom SSL | **99.95%** |
-| **Premium v2/v3 (P1–P3)** | Dedicated | **20 deployment slots**, zone redundancy, larger VMs | **99.95%** |
-| **Isolated v2 (I1–I3)** | Dedicated VNet | App Service Environment v3 (ASEv3), fully VNet-isolated, private | **99.99%** |
+| **Standard (S1–S3)** | Dedicated | Auto-scale (up to 10 instances), **5 deployment slots**, custom SSL | **99.95%** |
+| **Premium v2/v3/v4** | Dedicated | **20 deployment slots**, up to 30 instances, **zone redundancy**, **automatic scaling**, larger VMs (Premium v4 is the newest generation; check region support) | **99.95%** / **99.99%** zone-redundant |
+| **Isolated v2 (I1v2–I6v2)** | Dedicated VNet | App Service Environment v3 (ASEv3), single-tenant, fully VNet-isolated, private | **99.95%** / **99.99%** zone-redundant |
 
 > ⚠️ **Exam Caveat — Tier Feature Gates (Most Tested):**
 > - **Auto-scale** requires **Standard or above** — Basic only supports manual scale to 3 instances
 > - **Deployment slots** start at Standard (5 slots) — Premium has 20
 > - **VNet Integration** (outbound to VNet resources) requires **Basic or above**
 > - **Private Endpoints** (inbound isolation) require **Basic or above**
-> - **Zone Redundancy** requires **Premium v2/v3 or Isolated**
-> - **99.99% SLA** only with **App Service Environment (Isolated tier)**
+> - **Zone Redundancy** requires **Premium v2–v4 or Isolated v2** and a minimum of **2 instances** (you're billed for at least 2)
+> - **99.99% SLA** comes from **zone redundancy** (Premium v2–v4 or Isolated v2), not from the ASE by itself — a non-zonal plan, ASE included, is 99.95%
 
 ---
 
@@ -102,7 +102,9 @@ Add more instances of the same plan. **Auto-scale** (Standard+) adds/removes ins
 | **Manual** | Set a fixed instance count |
 | **Metric-based auto-scale** | CPU %, memory %, HTTP queue length, custom App Insights metric |
 | **Schedule-based auto-scale** | Fixed instance count at set times |
-| **Predictive auto-scale** | ML-based pre-scaling before anticipated demand (Premium v2/v3) |
+| **Automatic scaling** (Premium v2–v4) | Platform scales on incoming **HTTP traffic** — no rules to write; always-ready and prewarmed instances, per-app maximum, up to 30 instances (maximum burst) |
+
+> ⚠️ **Exam Caveat — Autoscale vs Automatic Scaling:** **Autoscale** (Standard+) uses rules on metrics such as CPU, memory, or queue length, or a schedule, and applies to the whole plan. **Automatic scaling** (Premium v2–v4) scales each app on HTTP load with no rules and reduces cold start with prewarmed instances. Use only one of the two on a plan. **Predictive autoscale** is a VM Scale Sets feature, not an App Service one.
 
 ---
 
@@ -149,9 +151,9 @@ ASEv3 is an **App Service deployment into a customer VNet** — a single-tenant,
 | Deployment | Into a delegated subnet in your VNet |
 | Inbound traffic | Private IP only (Internal Load Balancer) |
 | Outbound traffic | Via VNet (can use UDRs, NVA, ExpressRoute) |
-| SLA | **99.99%** |
+| SLA | **99.95%**; **99.99%** for zone-redundant plans |
 | Scale | Up to 200 total App Service plan instances |
-| Zone redundancy | ✅ Supported |
+| Zone redundancy | ✅ Supported — enable it on the environment **and** on each plan (minimum 2 instances per plan) |
 
 > ⚠️ **Exam Caveat — ASEv2 vs ASEv3:** ASEv2 is retired. The exam references **ASEv3**. If the scenario requires **full VNet injection for inbound and outbound isolation**, ASEv3 is the answer. For outbound-only VNet access, VNet Integration is sufficient and much cheaper.
 
@@ -167,9 +169,11 @@ ASEv3 is an **App Service deployment into a customer VNet** — a single-tenant,
 | Full inbound + outbound VNet isolation | **App Service Environment v3** (Isolated tier) |
 | Access on-premises database, no VNet available | **Hybrid Connections** |
 | Auto-scale on HTTP queue length | **Metric-based auto-scale** (Standard+) |
+| Scale each web app on HTTP traffic without writing rules | **Automatic scaling** (Premium v2–v4) |
+| Survive a datacentre (zone) failure | **Zone-redundant plan** (Premium v2–v4 or Isolated v2, 2+ instances) |
 | Reduce cost with sign-in via Entra ID, no code | **Easy Auth** |
 | Canary release — 10% traffic to new version | **Deployment slot** + traffic routing % |
-| Highest SLA for App Service | **App Service Environment** (Isolated, 99.99%) |
+| Highest SLA for App Service | **Zone redundancy** on a Premium v2–v4 or Isolated v2 plan (99.99%) |
 | Free SSL certificate for a custom domain | **App Service managed certificate** |
 
 ---
