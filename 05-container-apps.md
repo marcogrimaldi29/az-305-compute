@@ -220,7 +220,3 @@ Container Apps provides a **fully managed TLS certificate** for all external end
 | Need full Kubernetes control (custom CRDs, controllers) | **AKS** (not Container Apps) |
 | Containerised worker consuming Event Hub events | **Container Apps + KEDA Event Hub scaler** |
 | Cheapest option for a container that runs 10 min/day | **Container Apps Consumption** (or ACI) |
-
----
-
-[← 04 — Azure Container Instances](/az-305-compute/04-container-instances/) | [06 — Azure Functions →](/az-305-compute/06-azure-functions/)

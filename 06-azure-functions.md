@@ -236,7 +236,3 @@ Cold start occurs when a Consumption plan function app has been idle and a new i
 | Share existing App Service Plan with a web app | **Dedicated (App Service) plan** |
 | Deployment slots for staged function releases | **Premium** (3 slots) or **Dedicated**; Consumption allows only one staging slot, Flex Consumption none |
 | Serverless function app that needs Windows (e.g. full .NET Framework) | **Consumption plan** (Windows) — Flex Consumption is Linux-only |
-
----
-
-[← 05 — Azure Container Apps](/az-305-compute/05-container-apps/) | [07 — Azure Logic Apps →](/az-305-compute/07-logic-apps/)

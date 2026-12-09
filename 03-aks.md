@@ -200,7 +200,3 @@ The **Premium** tier adds **long-term support (LTS)** on top of the Standard tie
 | Automated patch version upgrades | **Cluster auto-upgrade channel: patch** |
 | Automated node OS security patching | **Node OS auto-upgrade channel: SecurityPatch** (or NodeImage) |
 | Cost-optimise interruptible batch node pool | **Spot node pool** |
-
----
-
-[← 02 — Azure App Service](/az-305-compute/02-app-service/) | [04 — Azure Container Instances →](/az-305-compute/04-container-instances/)
