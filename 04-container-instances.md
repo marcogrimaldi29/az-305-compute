@@ -167,7 +167,3 @@ ACI is billed per second of execution:
 | Run sidecar alongside main container, shared network | **ACI Container Group** (multi-container) |
 | Persistent storage across container restarts | **ACI + Azure Files volume mount** |
 | Cheapest compute for a 5-minute nightly container job | **ACI** (pay-per-second, ~5 min billing) |
-
----
-
-[← 03 — Azure Kubernetes Service](/az-305-compute/03-aks/) | [05 — Azure Container Apps →](/az-305-compute/05-container-apps/)

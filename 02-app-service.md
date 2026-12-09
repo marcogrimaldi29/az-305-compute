@@ -175,7 +175,3 @@ ASEv3 is an **App Service deployment into a customer VNet** — a single-tenant,
 | Canary release — 10% traffic to new version | **Deployment slot** + traffic routing % |
 | Highest SLA for App Service | **Zone redundancy** on a Premium v2–v4 or Isolated v2 plan (99.99%) |
 | Free SSL certificate for a custom domain | **App Service managed certificate** |
-
----
-
-[← 01 — Azure Virtual Machines & VMSS](/az-305-compute/01-virtual-machines/) | [03 — Azure Kubernetes Service →](/az-305-compute/03-aks/)

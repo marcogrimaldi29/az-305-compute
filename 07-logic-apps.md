@@ -208,7 +208,3 @@ Logic Apps is Azure's primary platform for **B2B trading partner integration** a
 | Complex custom algorithm in a workflow step | **Logic Apps** calling an **Azure Function** |
 | Schedule a weekly report email from Office 365 | **Logic Apps Consumption** + Recurrence trigger |
 | Cheapest per-execution B2B integration at low volume | **Logic Apps Consumption** |
-
----
-
-[← 06 — Azure Functions](/az-305-compute/06-azure-functions/) | [08 — Feature Comparison →](/az-305-compute/08-feature-comparison/)

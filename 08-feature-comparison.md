@@ -241,7 +241,3 @@ The AZ-305 study guide lists **"Recommend a compute solution for batch processin
 | **Auto-pause App Service** | Not available; use Functions instead for intermittent workloads |
 | **Job clusters** | Databricks (not directly a compute service here, but same principle: ephemeral = cheaper) |
 | **Right-size VM series** | B-series for dev/test instead of D-series |
-
----
-
-[← 07 — Azure Logic Apps](/az-305-compute/07-logic-apps/) | [09 — Exam Caveats & Cheatsheet →](/az-305-compute/09-exam-caveats-cheatsheet/)

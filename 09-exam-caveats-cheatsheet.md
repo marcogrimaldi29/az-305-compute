@@ -351,7 +351,3 @@ Before sitting the exam, verify you can answer these without hesitation:
 - [ ] What is the highest AKS SLA, and which pricing tier does it need?
 - [ ] What gives App Service a 99.99% SLA?
 - [ ] When is Azure Batch the right answer, and when is Azure CycleCloud?
-
----
-
-[← 08 — Feature Comparison](/az-305-compute/08-feature-comparison/) | [Back to Home →](/az-305-compute/)

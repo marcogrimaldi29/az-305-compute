@@ -203,7 +203,3 @@ For compliance or licensing requirements that mandate **single-tenant physical s
 | SAP HANA workload needing extreme memory | **M-series VMs** |
 | GPU required for ML model training | **N-series VMs** |
 | Scale out VMs on a CPU metric threshold | **VMSS auto-scale** via Azure Monitor |
-
----
-
-[← Back to Home](/az-305-compute/) | [02 — Azure App Service →](/az-305-compute/02-app-service/)
