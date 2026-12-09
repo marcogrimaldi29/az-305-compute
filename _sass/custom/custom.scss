@@ -178,3 +178,12 @@ th {
 pre.highlight {
   border-radius: 0.4rem;
 }
+
+// ── Keyboard-scrollable regions ───────────────────────────────────────
+// Regions that scroll sideways are made focusable by the script in
+// head_custom.html, so they need a visible focus indicator too.
+// #38bdf8 is 7.0:1 against the #27262b page.
+[data-a11y-scroll]:focus-visible {
+  outline:        2px solid #38bdf8;
+  outline-offset: 2px;
+}
