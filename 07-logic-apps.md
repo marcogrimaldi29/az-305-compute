@@ -58,6 +58,9 @@ flowchart LR
     WF --> Conn
 ```
 
+Diagram: triggers such as an HTTP webhook, a schedule, a Service Bus message, a new Office 365 email or a new Salesforce record start a Logic Apps workflow of actions (a condition, Parse JSON, send an email, write to SQL), which reaches Azure, SaaS, on-premises and custom systems through connectors.
+{: .diagram-caption}
+
 ---
 
 ## Hosting Models

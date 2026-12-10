@@ -42,6 +42,9 @@ flowchart LR
     end
 ```
 
+Diagram: VM high-availability options and their SLAs (Availability Zones 99.99%, an Availability Set 99.95%, a single VM on Premium SSD 99.9%), next to the two VM Scale Sets orchestration modes, Uniform and Flexible.
+{: .diagram-caption}
+
 ---
 
 ## VM Series & Sizes

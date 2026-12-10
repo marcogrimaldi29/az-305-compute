@@ -54,6 +54,9 @@ flowchart TD
     AKS --> Add
 ```
 
+Diagram: an AKS cluster's Azure-managed control plane runs system, user and Spot node pools. The cluster's networking is Azure CNI Overlay, Azure CNI Pod Subnet or the retiring kubenet, and it integrates with Azure Monitor, Key Vault, Container Registry, KEDA and Dapr.
+{: .diagram-caption}
+
 ---
 
 ## Node Pools

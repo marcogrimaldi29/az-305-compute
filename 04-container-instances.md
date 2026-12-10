@@ -43,6 +43,9 @@ flowchart LR
     USER["Client"] -->|public IP / FQDN| ACI
 ```
 
+Diagram: a container instance runs a container group with a main app container and a sidecar. It pulls its image from Azure Container Registry or Docker Hub, serves clients on a public IP or FQDN, and reaches a VNet through subnet delegation.
+{: .diagram-caption}
+
 ---
 
 ## Core Concepts
