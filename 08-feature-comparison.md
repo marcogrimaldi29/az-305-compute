@@ -35,14 +35,17 @@ flowchart LR
     FN["⚡ Functions\n(Serverless code)\nEvent-driven\nPay per execution"]
     LA["🔗 Logic Apps\n(Serverless workflow)\nNo-code connectors\nPay per action"]
     VM --> AKS --> ASP --> ACA --> ACI --> FN --> LA
-    style VM fill:#7f1d1d
-    style AKS fill:#7c2d12
-    style ASP fill:#713f12
-    style ACA fill:#365314
-    style ACI fill:#14532d
-    style FN fill:#164e63
-    style LA fill:#1e1b4b
+    style VM fill:#7f1d1d,color:#fff
+    style AKS fill:#7c2d12,color:#fff
+    style ASP fill:#713f12,color:#fff
+    style ACA fill:#365314,color:#fff
+    style ACI fill:#14532d,color:#fff
+    style FN fill:#164e63,color:#fff
+    style LA fill:#1e1b4b,color:#fff
 ```
+
+Diagram: the compute spectrum from most control to least management overhead: VMs and VMSS, AKS, App Service, Container Apps, Container Instances, Functions and Logic Apps.
+{: .diagram-caption}
 
 More control ← &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; → Less management overhead
 

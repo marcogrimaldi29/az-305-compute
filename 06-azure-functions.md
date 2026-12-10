@@ -56,6 +56,9 @@ flowchart LR
     FA --> Outputs
 ```
 
+Diagram: triggers such as HTTP, a timer, Service Bus, Storage queues, Event Hubs, Event Grid, Blob Storage and the Cosmos DB change feed start the functions in a function app, which write through output bindings to Storage queues, Service Bus, Cosmos DB, Blob Storage, Table Storage and SignalR.
+{: .diagram-caption}
+
 ---
 
 ## Hosting Plans

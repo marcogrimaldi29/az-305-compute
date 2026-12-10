@@ -47,6 +47,9 @@ flowchart LR
     USER["Users / Clients"] -->|HTTPS| APP1
 ```
 
+Diagram: an App Service plan runs web apps, API apps, function apps on a Dedicated plan and Logic Apps Standard. Users reach the web app over HTTPS, and the plan connects out through VNet integration, in through a private endpoint, and to on-premises through Hybrid Connections.
+{: .diagram-caption}
+
 ---
 
 ## Plans and Tiers

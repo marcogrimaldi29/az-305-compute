@@ -276,6 +276,9 @@ flowchart TD
     C -->|Web app / API, PaaS| ASP["🌐 App Service"]
 ```
 
+Diagram: a decision tree that picks a compute service from the workload's needs. Full OS access leads to VMs, large-scale parallel jobs to Azure Batch, containers to AKS, Container Apps, Container Instances or App Service, event-driven code to Functions, no-code workflows to Logic Apps, and web apps or APIs to App Service.
+{: .diagram-caption}
+
 ---
 
 ## 🃏 Flash Card — One-Line Definitions

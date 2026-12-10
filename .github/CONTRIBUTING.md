@@ -26,7 +26,7 @@ Every report fits one of the six types in the issue template:
 | **Content error** | Text, a table, a callout, a Mermaid diagram or a number such as an SLA, a limit or a timeout is wrong | A VM SLA doesn't match the deployment option it's listed against, or a scenario that needs private network access points to a hosting plan that can't provide it |
 | **Outdated content** | An Azure service, hosting plan, tier, SKU or limit, or the exam, has changed since the page was written | A new Functions hosting plan is available, an App Service tier now includes a feature the notes gate behind a higher one, or a VM series has been retired |
 | **Exam coverage** | The notes don't match the official study guide | The study guide was revised after April 17, 2026, or it lists a compute skill the notes don't cover in enough depth, such as *Recommend a compute solution for batch processing* |
-| **Site bug** | Search, navigation, Mermaid diagrams, a broken link or accessibility | The compute decision tree doesn't render, a Quick Navigation link lands on the wrong section, or a link returns 404 |
+| **Site bug** | Search, navigation, Mermaid diagrams, a broken link or accessibility | The compute decision tree doesn't render, a Quick Navigation link lands on the wrong section, a link returns 404, or a control can't be reached with the keyboard |
 | **Device issue** | Something looks wrong or doesn't work on a specific device, browser or screen size | The master comparison table can't be scrolled sideways on a phone, or the navigation menu won't open on a tablet |
 | **Suggestion** | Something could be clearer or easier to study | A topic that would read better as a comparison table or a decision tree, or another trap for the exam caveats cheatsheet |
 
@@ -53,6 +53,7 @@ Every report fits one of the six types in the issue template:
 - **The text as the notes have it**, quoted, so it can be found even if the page has moved on
 - **An official source** for any content change — Microsoft Learn is best. For a number such as an SLA, a limit or a timeout, or for a feature that needs a particular tier or plan, link the page that states it. A report without a source may take longer, because every change has to be checked against the documentation before it goes in
 - **For bugs and device issues:** the steps to reproduce it, what you expected and what happened instead, the device, operating system and browser, and a screenshot if it shows the problem
+- **For an accessibility barrier:** what got in the way, and any assistive technology you use, with "Accessibility:" at the start of the title. You never need to share anything about your own functional diversity. The [accessibility statement](https://github.com/marcogrimaldi29/az-305-compute/blob/main/.github/ACCESSIBILITY.md) has the details
 - **Your proposed wording**, if you have it. With pull requests turned off, this is the closest thing to suggesting an edit directly
 
 ## 🚫 Out of Scope
@@ -66,7 +67,7 @@ To keep the notes accurate and the issue tracker useful, please don't open issue
 - **Other AZ-305 topics.** This deep dive covers compute only. For a mistake in the [AZ-305 Study Notes](https://github.com/marcogrimaldi29/az-305-study-notes) or one of the other deep dives — [Messaging](https://github.com/marcogrimaldi29/az-305-messaging), [Data & Analytics](https://github.com/marcogrimaldi29/az-305-data-analytics) or [Migration, HA & BCDR](https://github.com/marcogrimaldi29/az-305-bcdr) — open the issue on that repo instead.
 - **Unofficial sources.** Practice-test sites, exam dump sites and AI chat answers aren't accepted as the source for a content change.
 - **Promotion.** Links to courses, products or services, affiliate links and paid placements won't be added.
-- **Security vulnerabilities.** Please [report these privately](https://github.com/marcogrimaldi29/az-305-compute/security/advisories/new), as described in the [security policy](SECURITY.md), not in a public issue.
+- **Security vulnerabilities.** Please [report these privately](https://github.com/marcogrimaldi29/az-305-compute/security/advisories/new), as described in the [security policy](https://github.com/marcogrimaldi29/az-305-compute/blob/main/.github/SECURITY.md), not in a public issue.
 
 ## 🔄 What Happens Next
 
@@ -78,11 +79,11 @@ To keep the notes accurate and the issue tracker useful, please don't open issue
 
 ## 🤝 Code of Conduct
 
-By opening, commenting on or reacting to issues here, you agree to follow the [Code of Conduct](CODE_OF_CONDUCT.md). Comments that are abusive, spam or share live exam content may be hidden, edited or locked.
+By opening, commenting on or reacting to issues here, you agree to follow the [Code of Conduct](https://github.com/marcogrimaldi29/az-305-compute/blob/main/.github/CODE_OF_CONDUCT.md). Comments that are abusive, spam or share live exam content may be hidden, edited or locked.
 
 ## 🔒 Security
 
-Found a security problem with the site or this repo? Please don't report it in a public issue. Use [Report a vulnerability](https://github.com/marcogrimaldi29/az-305-compute/security/advisories/new) instead, so only you and I can see it. The [security policy](SECURITY.md) has the details.
+Found a security problem with the site or this repo? Please don't report it in a public issue. Use [Report a vulnerability](https://github.com/marcogrimaldi29/az-305-compute/security/advisories/new) instead, so only you and I can see it. The [security policy](https://github.com/marcogrimaldi29/az-305-compute/blob/main/.github/SECURITY.md) has the details.
 
 ---
 

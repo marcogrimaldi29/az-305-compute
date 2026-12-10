@@ -44,6 +44,9 @@ flowchart TD
     ENV -->|VNet integration| VNet["Customer VNet\n(optional)"]
 ```
 
+Diagram: a Container Apps environment holds an API app with external HTTPS ingress, a worker app that KEDA scales from Event Hubs or a queue, and a job. The API and the worker talk through Dapr sidecars, and the environment can integrate with a customer VNet.
+{: .diagram-caption}
+
 ---
 
 ## Core Concepts
