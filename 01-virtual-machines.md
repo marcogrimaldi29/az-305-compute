@@ -13,6 +13,8 @@ mermaid: true
 **IaaS foundation — full OS control, maximum compatibility, lift-and-shift workloads**
 {: .fs-5 .fw-300 }
 
+[← Back to Home](/az-305-compute/){: .back-to-home }
+
 ---
 
 ## Table of Contents
