@@ -13,6 +13,8 @@ mermaid: true
 **★ Serverless compute — event-driven, trigger-based code execution at any scale**
 {: .fs-5 .fw-300 }
 
+[← Back to Home](/az-305-compute/){: .back-to-home }
+
 ---
 
 ## Table of Contents

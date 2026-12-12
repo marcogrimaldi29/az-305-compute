@@ -149,11 +149,13 @@ body .support-actions a.support-linkedin:hover { background: #1275d1; border-col
 // 2.2:1 on the #27262b page; #a3a0a8 is 5.8:1).
 body .site-credit { color: #a3a0a8; }
 
-// ── Section 9: Back to top ────────────────────────────────────────────
-// Rendered by _includes/back_to_top.html after the footer banners, as a
-// full-width button in the same style as "Star the repo on GitHub". The
+// ── Section 9: Back to top / Back to Home ─────────────────────────────
+// Back to top is rendered by _includes/back_to_top.html after the footer
+// banners, and Back to Home is the link under each page's title. Both are
+// full-width buttons in the same style as "Star the repo on GitHub". The
 // #e0f2fe text is 14.5:1 on #0a1f38.
-body .main-content a.back-to-top {
+body .main-content a.back-to-top,
+body .main-content a.back-to-home {
   display:         flex;
   justify-content: center;
   align-items:     center;
@@ -170,7 +172,8 @@ body .main-content a.back-to-top {
   transition:      border-color 0.15s, transform 0.15s;
 }
 
-body .main-content a.back-to-top:hover {
+body .main-content a.back-to-top:hover,
+body .main-content a.back-to-home:hover {
   border-color:    #38bdf8;
   color:           #e0f2fe;
   text-decoration: none;
@@ -238,21 +241,53 @@ body .main-content .page-nav-title {
   line-height: 1.35;
 }
 
-// 2.4.7 / 1.4.11: a solid outline in the link colour on the Back to top and
-// previous/next buttons, 7.0:1 against the #27262b page.
+// 2.4.7 / 1.4.11: a solid outline in the link colour on the Back to top,
+// Back to Home, previous/next and home page buttons, 7.0:1 against the
+// #27262b page.
 body .main-content a.back-to-top:focus-visible,
+body .main-content a.back-to-home:focus-visible,
+body .main-content a.home-btn:focus-visible,
 body .main-content a.page-nav-link:focus-visible {
   outline:        2px solid #38bdf8;
   outline-offset: 2px;
 }
 
-// ── Section 11: Home page "Start Studying" button ─────────────────────
-// 1.4.3: Section 4's link colour turned the button text cyan, 3.1:1 on the
-// theme's #2b55c4 → #2448a7 gradient. White is 6.6:1 and 8.2:1.
-body .main-content a.btn-primary,
-body .main-content a.btn-primary:hover,
-body .main-content a.btn-primary:focus {
-  color: #ffffff;
+// ── Section 11: Home page buttons ─────────────────────────────────────
+// Start Studying, View on GitHub and the Read buttons in index.md, in the
+// Back to top style. They keep the theme's .btn for its size, so the colours
+// are set for every state or the theme's own come back. The white text is
+// 7.6:1 on the main button, and #e0f2fe is 14.5:1 on the others.
+body .main-content a.home-btn {
+  &,
+  &:hover,
+  &:focus,
+  &:active {
+    background:      #0a1f38;
+    border:          1px solid #16365a;
+    border-radius:   0.4rem;
+    box-shadow:      none;
+    color:           #e0f2fe;
+    font-weight:     600;
+    text-decoration: none;
+    vertical-align:  middle;
+    white-space:     nowrap;
+    transition:      border-color 0.15s, transform 0.15s;
+  }
+
+  &:hover {
+    border-color: #38bdf8;
+    transform:    translateY(-1px);
+  }
+}
+
+body .main-content a.home-btn-primary {
+  &,
+  &:hover,
+  &:focus,
+  &:active {
+    background: #075985;
+    color:      #ffffff;
+  }
 }
 
 // ── Section 12: Search ────────────────────────────────────────────────

@@ -16,8 +16,8 @@ mermaid: true
 [![marcogrimaldi29.com](https://img.shields.io/badge/Blog-marcogrimaldi29.com-blue?logo=rss)](https://marcogrimaldi29.com)
 [![AZ-305 Study Notes](https://img.shields.io/badge/AZ--305-Study%20Notes-blue?logo=microsoftazure)](https://marcogrimaldi29.com/az-305-study-notes/)
 
-[Start Studying →](/az-305-compute/01-virtual-machines/){: .btn .btn-primary .fs-5 .mb-4 .mb-md-0 .mr-2 }
-[View on GitHub](https://github.com/marcogrimaldi29/az-305-compute){: .btn .fs-5 .mb-4 .mb-md-0 }
+[Start Studying →](/az-305-compute/01-virtual-machines/){: .btn .home-btn .home-btn-primary .fs-5 .mb-4 .mb-md-0 .mr-2 }
+[View on GitHub](https://github.com/marcogrimaldi29/az-305-compute){: .btn .home-btn .fs-5 .mb-4 .mb-md-0 }
 
 > - 🎯 **Purpose:** Deep-dive study notes covering the full Azure Compute spectrum for the **AZ-305: Designing Microsoft Azure Infrastructure Solutions** exam — with extra depth on serverless: Container Apps, Functions, and Logic Apps.
 > - 📅 **Version:** 2026
@@ -29,17 +29,17 @@ mermaid: true
 
 ## 🗺 What's in This Repository?
 
-| File | Coverage |
-|------|----------|
-| [🖥 01 — Azure Virtual Machines & VMSS](01-virtual-machines.md) | VM sizes, tiers, Availability Sets/Zones, VMSS, SLAs, cost patterns |
-| [🌐 02 — Azure App Service](02-app-service.md) | Plans, tiers, deployment slots, scaling, networking, hybrid connections |
-| [🐳 03 — Azure Kubernetes Service](03-aks.md) | Node pools, networking modes, RBAC, scaling, upgrades, SLA tiers, AKS Automatic |
-| [📦 04 — Azure Container Instances](04-container-instances.md) | Use cases, restart policies, networking, container groups, limits, zones and NGroups |
-| [☁ 05 — Azure Container Apps](05-container-apps.md) | Serverless focus — environments, workload profiles, revisions, KEDA scaling, Dapr, serverless GPUs |
-| [⚡ 06 — Azure Functions](06-azure-functions.md) | Serverless focus — hosting plans, triggers, bindings, Durable Functions, cold start |
-| [🔗 07 — Azure Logic Apps](07-logic-apps.md) | Serverless focus — Consumption vs Standard, connectors, ISE, B2B, error handling |
-| [📊 08 — Feature Comparison](08-feature-comparison.md) | IaaS→serverless spectrum, side-by-side tables, decision matrices, batch processing |
-| [🎯 09 — Exam Caveats & Cheatsheet](09-exam-caveats-cheatsheet.md) | Decision trees, exam traps, quick-fire numbers, final checklist |
+| File | Coverage | Open |
+|------|----------|------|
+| [🖥 01 — Azure Virtual Machines & VMSS](01-virtual-machines.md) | VM sizes, tiers, Availability Sets/Zones, VMSS, SLAs, cost patterns | [Read →](01-virtual-machines.md){: .btn .home-btn aria-label="Read 01 — Azure Virtual Machines & VMSS" } |
+| [🌐 02 — Azure App Service](02-app-service.md) | Plans, tiers, deployment slots, scaling, networking, hybrid connections | [Read →](02-app-service.md){: .btn .home-btn aria-label="Read 02 — Azure App Service" } |
+| [🐳 03 — Azure Kubernetes Service](03-aks.md) | Node pools, networking modes, RBAC, scaling, upgrades, SLA tiers, AKS Automatic | [Read →](03-aks.md){: .btn .home-btn aria-label="Read 03 — Azure Kubernetes Service" } |
+| [📦 04 — Azure Container Instances](04-container-instances.md) | Use cases, restart policies, networking, container groups, limits, zones and NGroups | [Read →](04-container-instances.md){: .btn .home-btn aria-label="Read 04 — Azure Container Instances" } |
+| [☁ 05 — Azure Container Apps](05-container-apps.md) | Serverless focus — environments, workload profiles, revisions, KEDA scaling, Dapr, serverless GPUs | [Read →](05-container-apps.md){: .btn .home-btn aria-label="Read 05 — Azure Container Apps" } |
+| [⚡ 06 — Azure Functions](06-azure-functions.md) | Serverless focus — hosting plans, triggers, bindings, Durable Functions, cold start | [Read →](06-azure-functions.md){: .btn .home-btn aria-label="Read 06 — Azure Functions" } |
+| [🔗 07 — Azure Logic Apps](07-logic-apps.md) | Serverless focus — Consumption vs Standard, connectors, ISE, B2B, error handling | [Read →](07-logic-apps.md){: .btn .home-btn aria-label="Read 07 — Azure Logic Apps" } |
+| [📊 08 — Feature Comparison](08-feature-comparison.md) | IaaS→serverless spectrum, side-by-side tables, decision matrices, batch processing | [Read →](08-feature-comparison.md){: .btn .home-btn aria-label="Read 08 — Feature Comparison" } |
+| [🎯 09 — Exam Caveats & Cheatsheet](09-exam-caveats-cheatsheet.md) | Decision trees, exam traps, quick-fire numbers, final checklist | [Read →](09-exam-caveats-cheatsheet.md){: .btn .home-btn aria-label="Read 09 — Exam Caveats & Cheatsheet" } |
 
 ---
 
@@ -100,6 +100,6 @@ This site uses **[Umami](https://umami.is/)** for privacy-friendly analytics.
 
 The **[Just the Docs](https://github.com/just-the-docs/just-the-docs)** theme is used for a clean, documentation-style layout. Licensed under [MIT](https://opensource.org/license/MIT).
 
-Created with the help of AI. Models used: **[Claude Sonnet 4.6](https://www.anthropic.com/news/claude-sonnet-4-6)** for the original notes, and **[Claude Opus 5.5](https://www.anthropic.com/claude-opus-5-5)** for the November 2026 update that added the Flex Consumption plan and Azure Batch, and for the December 2026 audit against the April 17, 2026 study guide. The content has been reviewed and edited by the author for accuracy and clarity, but may contain errors. Always verify against the latest [Microsoft documentation](https://learn.microsoft.com/en-us/azure/).
+Created with the help of AI. Models used: several versions of **[Claude Sonnet](https://www.anthropic.com/claude/sonnet)** and **[Claude Opus](https://www.anthropic.com/claude/opus)**. The content has been reviewed and edited by the author for accuracy and clarity, but may contain errors. Always verify against the latest [Microsoft documentation](https://learn.microsoft.com/en-us/azure/).
 
 > *Not affiliated with or endorsed by Microsoft.*

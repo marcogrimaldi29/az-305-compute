@@ -13,6 +13,8 @@ mermaid: true
 **Fully managed PaaS for web apps, REST APIs, and mobile back-ends**
 {: .fs-5 .fw-300 }
 
+[← Back to Home](/az-305-compute/){: .back-to-home }
+
 ---
 
 ## Table of Contents
